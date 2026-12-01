@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gilles Arquitetura &amp; Interiores | Projetos Autorais e Obras Turnkey em São Paulo</title>
+  <meta name="description" content="Escritório de arquitetura e interiores em São Paulo especializado em projetos autorais de médio e alto padrão, gestão integral de obras turnkey e avaliações técnicas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+/* ==========================================================================
+   GILLES ARQUITETURA & INTERIORES — Identidade Visual Alto Padrão
+   Paleta: Chumbo Fosco (#141414 / #1A1A1A), Off-White (#F5F2EB), Champanhe (#E6D8C3)
+   ========================================================================== */
+
+:root {
+  --bg-primary: #141414;
+  --bg-secondary: #1A1A1A;
+  --bg-card: #1F1F1F;
+  --bg-elevated: #252525;
+  --text-primary: #F5F2EB;
+  --text-secondary: #B8B2A6;
+  --text-muted: #847E73;
+  --accent: #E6D8C3;
+  --accent-hover: #D4C1A5;
+  --border-subtle: rgba(230, 216, 195, 0.14);
+  --border-strong: rgba(230, 216, 195, 0.35);
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Typography Helpers */
+.eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+.section-subtitle {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin-top: 18px;
+  font-weight: 300;
+}
+
+.divider-line {
+  width: 56px;
+  height: 1px;
+  background: var(--accent);
+  margin: 26px 0;
+  opacity: 0.7;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 32px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--bg-primary);
+  border: 1px solid var(--accent);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--accent);
+  border: 1px solid var(--border-strong);
+}
+
+.btn-outline:hover {
+  background-color: rgba(230, 216, 195, 0.08);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   HEADER / NAVIGATION
+   ========================================================================== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 24px 0;
+  transition: var(--transition);
+}
+
+.header.scrolled {
+  background-color: rgba(20, 20, 20, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  color: var(--accent);
+}
+
+.brand-sub {
+  font-size: 0.54rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-top: 5px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: var(--transition);
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 1px;
+  background-color: var(--accent);
+  transition: var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-cta {
+  padding: 11px 22px;
+  border: 1px solid var(--border-strong);
+  color: var(--accent) !important;
+}
+
+.nav-cta:hover {
+  background-color: var(--accent);
+  color: var(--bg-primary) !important;
+}
+
+.nav-cta::after {
+  display: none !important;
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+}
+
+.menu-toggle span {
+  width: 26px;
+  height: 1px;
+  background-color: var(--accent);
+  transition: var(--transition);
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 140px 0 100px;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(20, 20, 20, 0.94) 0%, rgba(20, 20, 20, 0.78) 55%, rgba(20, 20, 20, 0.45) 100%),
+    url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat;
+}
+
+.hero-content {
+  max-width: 760px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 5.8vw, 4.9rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--text-primary);
+  margin-bottom: 26px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-desc {
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+  max-width: 580px;
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 72px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-subtle);
+  max-width: 660px;
+}
+
+.metric-value {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.metric-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   SECTIONS BASE
+   ========================================================================== */
+section {
+  padding: 112px 0;
+}
+
+.section-dark {
+  background-color: var(--bg-primary);
+}
+
+.section-alt {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   ABOUT / HISTÓRIA
+   ========================================================================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.about-image-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.about-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(18%) contrast(1.04);
+  transition: transform 0.8s ease;
+}
+
+.about-image-frame:hover img {
+  transform: scale(1.03);
+}
+
+.about-badge {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  background-color: rgba(20, 20, 20, 0.9);
+  border: 1px solid var(--border-strong);
+  padding: 16px 22px;
+  backdrop-filter: blur(8px);
+}
+
+.about-badge strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.about-badge span {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.about-text p {
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  font-size: 0.96rem;
+}
+
+.about-quote {
+  margin-top: 32px;
+  padding-left: 22px;
+  border-left: 1px solid var(--accent);
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--accent);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   SERVICES / PILARES
+   ========================================================================== */
+.section-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.pillar-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 40px 32px;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pillar-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-4px);
+}
+
+.pillar-number {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--accent);
+  margin-bottom: 22px;
+  opacity: 0.8;
+}
+
+.pillar-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.pillar-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.pillar-list {
+  list-style: none;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 18px;
+}
+
+.pillar-list li {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  padding-left: 14px;
+  position: relative;
+}
+
+.pillar-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   PORTFOLIO
+   ========================================================================== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.filter-btn {
+  padding: 10px 22px;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  transition: var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: var(--accent);
+  color: var(--bg-primary);
+  border-color: var(--accent);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.project-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.project-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-4px);
+}
+
+.project-thumb {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  position: relative;
+}
+
+.project-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.project-card:hover .project-thumb img {
+  transform: scale(1.06);
+}
+
+.project-cat-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background-color: rgba(20, 20, 20, 0.82);
+  color: var(--accent);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border: 1px solid var(--border-subtle);
+}
+
+.project-info {
+  padding: 24px 26px 28px;
+}
+
+.project-location {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.project-title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.project-excerpt {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+
+.project-link {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   PROCESS / METODOLOGIA
+   ========================================================================== */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.process-step {
+  padding: 32px 26px;
+  border-top: 1px solid var(--border-strong);
+  background-color: rgba(255, 255, 255, 0.015);
+}
+
+.step-num {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.process-step h4 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.process-step p {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   CONTACT SECTION
+   ========================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.contact-list {
+  list-style: none;
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.contact-item-label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.contact-item-value {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--accent);
+  transition: var(--transition);
+}
+
+.contact-item-value:hover {
+  color: var(--text-primary);
+}
+
+.contact-form {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 42px 38px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 14px 16px;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 300;
+  outline: none;
+  transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer {
+  background-color: #0E0E0E;
+  border-top: 1px solid var(--border-subtle);
+  padding: 56px 0 36px;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.footer-socials {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-socials a {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+
+.footer-socials a:hover {
+  color: var(--accent);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 26px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   MODAL DE PROJETOS
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(10, 10, 10, 0.88);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-box {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
+  max-width: 880px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(20, 20, 20, 0.85);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.modal-body {
+  padding: 36px 40px 42px;
+}
+
+.modal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 22px 0 28px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.modal-meta span strong {
+  color: var(--accent);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+  display: block;
+}
+
+/* ==========================================================================
+   FLOATING WHATSAPP BUTTON
+   ========================================================================== */
+.whatsapp-float {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 900;
+  background-color: var(--accent);
+  color: var(--bg-primary);
+  padding: 14px 20px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  transition: var(--transition);
+}
+
+.whatsapp-float:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   REVEAL ANIMATIONS
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .pillars-grid,
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 80px 0;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    background-color: rgba(20, 20, 20, 0.98);
+    flex-direction: column;
+    padding: 32px 24px;
+    gap: 24px;
+    border-bottom: 1px solid var(--border-subtle);
+    transform: translateY(-130%);
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition);
+  }
+
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .hero-metrics {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .pillars-grid,
+  .portfolio-grid,
+  .process-grid,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form,
+  .modal-body {
+    padding: 28px 22px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container nav-wrapper">
+      <a href="#inicio" class="brand" aria-label="Gilles Arquitetura e Interiores">
+        <span class="brand-name">GILLES</span>
+        <span class="brand-sub">Arquitetura &amp; Interiores</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#sobre">O Escritório</a></li>
+        <li><a href="#atuacao">Atuação</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#metodo">Processo</a></li>
+        <li><a href="#contato" class="nav-cta">Contato</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="hero-content">
+        <span class="eyebrow">São Paulo • Residencial, Comercial &amp; Corporativo</span>
+        <h1 class="hero-title">
+          Arquitetura autoral, precisão técnica e entrega <em>turnkey</em>.
+        </h1>
+        <p class="hero-desc">
+          Unimos sofisticação atemporal, rigor construtivo e gestão integral de obras — do conceito inicial à entrega das chaves — para clientes exigentes que valorizam tranquilidade, prazo e acabamento impecável.
+        </p>
+        <div class="hero-actions">
+          <a href="#contato" class="btn btn-primary">Solicitar Proposta</a>
+          <a href="#projetos" class="btn btn-outline">Explorar Portfólio</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div>
+            <div class="metric-value">10+ anos</div>
+            <div class="metric-label">De atuação em SP</div>
+          </div>
+          <div>
+            <div class="metric-value">Turnkey</div>
+            <div class="metric-label">Projeto à entrega final</div>
+          </div>
+          <div>
+            <div class="metric-value">ABNT</div>
+            <div class="metric-label">Rigor técnico e laudos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE / HISTÓRIA -->
+  <section class="section-dark" id="sobre">
+    <div class="container about-grid">
+      <div class="about-image-frame reveal">
+        <img
+          src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=85"
+          alt="Arquitetura contemporânea - Gilles Arquitetura"
+          loading="lazy"
+        />
+        <div class="about-badge">
+          <strong>Gileade Gonçalves</strong>
+          <span>Arquiteto &amp; Diretor • CAU-SP</span>
+        </div>
+      </div>
+
+      <div class="about-text reveal">
+        <span class="eyebrow">Sobre Nós</span>
+        <h2 class="section-title">Arquitetura é arte, precisão e legado. Nós entregamos os três.</h2>
+        <div class="divider-line"></div>
+        <p>
+          Fundada em 2016 e liderada pelo arquiteto <strong>Gileade Gonçalves</strong>, a <strong>Gilles Arquitetura &amp; Interiores</strong> é um escritório multidisciplinar sediado em São Paulo, dedicado a projetos autorais e à execução completa de obras de médio e alto padrão.
+        </p>
+        <p>
+          Nosso propósito é absorver toda a complexidade técnica, orçamentária e operacional do canteiro. Trabalhamos com atendimento próximo, transparência absoluta em cada etapa e compatibilização rigorosa para garantir fidelidade total entre o projeto aprovado e a obra entregue.
+        </p>
+        <p>
+          Também assumimos a <strong>gestão e execução integral de obras</strong> para clientes e investidores que já possuem projeto elaborado por outros escritórios, assegurando controle de prazo, custo e acabamento fino.
+        </p>
+        <blockquote class="about-quote">
+          “Porque excelência não é diferencial. É o ponto de partida.”
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATUAÇÃO / PILARES -->
+  <section class="section-alt" id="atuacao">
+    <div class="container">
+      <div class="section-header-row reveal">
+        <div>
+          <span class="eyebrow">Frentes de Atuação</span>
+          <h2 class="section-title">Controle total em cada frente do seu investimento.</h2>
+        </div>
+        <p class="section-subtitle">
+          Estrutura enxuta com atendimento direto pela diretoria, unindo sensibilidade estética e engenharia de precisão.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card reveal">
+          <div>
+            <div class="pillar-number">01</div>
+            <h3>Arquitetura &amp; Interiores</h3>
+            <p>
+              Projetos personalizados e atemporais desenvolvidos para refletir a identidade de cada residência, clínica ou empresa com máxima funcionalidade.
+            </p>
+          </div>
+          <ul class="pillar-list">
+            <li>Estudo de layout e modelagem 3D</li>
+            <li>Detalhamento executivo e marcenaria</li>
+            <li>Luminotécnico e especificação de materiais</li>
+          </ul>
+        </div>
+
+        <div class="pillar-card reveal">
+          <div>
+            <div class="pillar-number">02</div>
+            <h3>Gestão &amp; Execução Turnkey</h3>
+            <p>
+              Unificamos planejamento, coordenação de fornecedores e execução com mão de obra especializada sob uma única responsabilidade técnica.
+            </p>
+          </div>
+          <ul class="pillar-list">
+            <li>Obras completas (chave na mão)</li>
+            <li>Execução sobre projetos próprios ou de terceiros</li>
+            <li>Controle físico-financeiro e RRT ponta a ponta</li>
+          </ul>
+        </div>
+
+        <div class="pillar-card reveal">
+          <div>
+            <div class="pillar-number">03</div>
+            <h3>Inteligência Técnica</h3>
+            <p>
+              Atuação consultiva fundamentada em normas técnicas rigorosas para oferecer segurança patrimonial e conformidade em cada decisão.
+            </p>
+          </div>
+          <ul class="pillar-list">
+            <li>Avaliações imobiliárias (ABNT NBR 14.653 / IBAPE)</li>
+            <li>Vistorias técnicas e medições</li>
+            <li>Consultoria de obras financiadas (Planilha PCI)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFÓLIO -->
+  <section class="section-dark" id="projetos">
+    <div class="container">
+      <div class="section-header-row reveal">
+        <div>
+          <span class="eyebrow">Portfólio Selecionado</span>
+          <h2 class="section-title">Realizações que provam nossa entrega.</h2>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filtrar projetos">
+          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn" data-filter="residencial">Residencial</button>
+          <button class="filter-btn" data-filter="comercial">Comercial</button>
+          <button class="filter-btn" data-filter="corporativo">Corporativo</button>
+        </div>
+      </div>
+
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+    </div>
+  </section>
+
+  <!-- PROCESSO / METODOLOGIA -->
+  <section class="section-alt" id="metodo">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Jornada do Projeto</span>
+        <h2 class="section-title">Como transformamos complexidade em tranquilidade.</h2>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step reveal">
+          <div class="step-num">01</div>
+          <h4>Imersão &amp; Conceito</h4>
+          <p>Escuta ativa, leitura do espaço, estudo de viabilidade e definição do conceito arquitetônico e de layout.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">02</div>
+          <h4>Projeto Executivo</h4>
+          <p>Compatibilização rigorosa de plantas, marcenaria, iluminação, marmoraria e cadernos técnicos para zero improviso.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">03</div>
+          <h4>Planejamento &amp; Obra</h4>
+          <p>Orçamentação transparente, cronograma físico-financeiro, gestão de equipes e visitas técnicas presenciais.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">04</div>
+          <h4>Entrega das Chaves</h4>
+          <p>Curadoria de acabamento fino, vistoria final minuciosa e entrega do espaço pronto para viver ou operar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="section-dark" id="contato">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Inicie sua Parceria</span>
+        <h2 class="section-title">Vamos materializar o seu próximo espaço.</h2>
+        <div class="divider-line"></div>
+        <p class="section-subtitle" style="margin-top: 0;">
+          Envie os detalhes do seu projeto ou obra pelo formulário ao lado ou fale diretamente com o escritório pelo WhatsApp.
+        </p>
+
+        <ul class="contact-list">
+          <li>
+            <span class="contact-item-label">WhatsApp &amp; Telefone</span>
+            <a href="https://wa.me/5511972235440" target="_blank" rel="noopener" class="contact-item-value">+55 11 97223-5440</a>
+          </li>
+          <li>
+            <span class="contact-item-label">E-mail</span>
+            <a href="mailto:gillesarquitetura@gmail.com" class="contact-item-value">gillesarquitetura@gmail.com</a>
+          </li>
+          <li>
+            <span class="contact-item-label">Instagram</span>
+            <a href="https://instagram.com/gillesarquitetura" target="_blank" rel="noopener" class="contact-item-value">@gillesarquitetura</a>
+          </li>
+          <li>
+            <span class="contact-item-label">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/gileade-goncalves/" target="_blank" rel="noopener" class="contact-item-value">Gileade Gonçalves</a>
+          </li>
+          <li>
+            <span class="contact-item-label">Atuação</span>
+            <span class="contact-item-value" style="color: var(--text-primary);">São Paulo e Região</span>
+          </li>
+        </ul>
+      </div>
+
+      <form class="contact-form reveal" id="briefingForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nome">Seu Nome</label>
+            <input type="text" id="nome" placeholder="Ex.: Carlos Eduardo" required />
+          </div>
+          <div class="form-group">
+            <label for="tipo">Segmento</label>
+            <select id="tipo">
+              <option value="Residencial (Apartamento / Casa)">Residencial (Apartamento / Casa)</option>
+              <option value="Corporativo (Escritório)">Corporativo (Escritório)</option>
+              <option value="Comercial / Clínica">Comercial / Clínica</option>
+              <option value="Avaliação / Consultoria Técnica">Avaliação / Consultoria Técnica</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="servico">O que você precisa?</label>
+            <select id="servico">
+              <option value="Projeto + Gestão / Execução Turnkey">Projeto + Gestão / Execução Turnkey</option>
+              <option value="Apenas Projeto de Arquitetura / Interiores">Apenas Projeto</option>
+              <option value="Execução / Gestão (já possuo projeto)">Execução / Gestão (já possuo projeto)</option>
+              <option value="Laudo / Avaliação Imobiliária">Laudo / Avaliação Imobiliária</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="metragem">Metragem e Bairro</label>
+            <input type="text" id="metragem" placeholder="Ex.: 120 m² — Vila Mariana" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="mensagem">Breve descrição do objetivo</label>
+          <textarea id="mensagem" placeholder="Conte um pouco sobre o imóvel, prazo desejado ou ideias para o espaço..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          Enviar Briefing pelo WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand">
+          <span class="brand-name">GILLES</span>
+          <span class="brand-sub">Arquitetura &amp; Interiores</span>
+        </div>
+        <div class="footer-socials">
+          <a href="https://wa.me/5511972235440" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://instagram.com/gillesarquitetura" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/in/gileade-goncalves/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Gilles Arquitetura e Serviços LTDA. Todos os direitos reservados.</span>
+        <span>São Paulo, SP • Projetos Autorais &amp; Obras Turnkey</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE PROJETO -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Fechar">&times;</button>
+      <img src="" alt="" class="modal-image" id="modalImg" />
+      <div class="modal-body">
+        <span class="eyebrow" id="modalCategory"></span>
+        <h3 class="section-title" id="modalTitle" style="font-size: 2.2rem;"></h3>
+        <div class="modal-meta">
+          <span><strong>Localização</strong><span id="modalLocation"></span></span>
+          <span><strong>Escopo</strong><span id="modalScope"></span></span>
+        </div>
+        <p id="modalDesc" style="color: var(--text-secondary); margin-bottom: 28px;"></p>
+        <a href="#" target="_blank" rel="noopener" id="modalWhatsapp" class="btn btn-primary">
+          Quero um projeto neste padrão
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHATSAPP FLOAT -->
+  <a
+    href="https://wa.me/5511972235440?text=Ol%C3%A1%2C%20Gileade!%20Vim%20pelo%20site%20da%20Gilles%20Arquitetura%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto."
+    target="_blank"
+    rel="noopener"
+    class="whatsapp-float"
+    aria-label="Falar no WhatsApp"
+  >
+    WhatsApp
+  </a>
+  <script>
+// ==========================================================================
+// GILLES ARQUITETURA & INTERIORES — Interatividade, Portfólio e Briefing
+// DICA: Para usar suas fotos reais, coloque os arquivos na pasta /img
+// e substitua os links 'image' abaixo por ex: 'img/136-unik.jpg'
+// ==========================================================================
+
+const PROJECTS = [
+  {
+    id: '136-unik',
+    title: '136 UNIK',
+    category: 'residencial',
+    categoryLabel: 'Residencial',
+    location: 'Sacomã | São Paulo',
+    subtitle: 'Integração fluida entre calor natural e precisão técnica',
+    scope: 'Projeto de Interiores & Execução Turnkey',
+    description:
+      'Concebido para maximizar a amplitude e a fluidez visual, este projeto integra cozinha gourmet, jantar, estar e varanda em uma atmosfera contemporânea e acolhedora. O forro amadeirado contínuo e os perfis lineares de LED conduzem o olhar pelos ambientes, equilibrando a marcenaria sob medida em tons claros com elementos em preto e texturas naturais como a palhinha e o verde vertical.',
+    image:
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85'
+  },
+  {
+    id: '63-refuge',
+    title: '63 REFUGE',
+    category: 'residencial',
+    categoryLabel: 'Residencial',
+    location: 'Bosque da Saúde | São Paulo',
+    subtitle: 'Oásis urbano: o conforto como experiência',
+    scope: 'Projeto de Interiores & Gerenciamento',
+    description:
+      'Concebido sob a premissa do acolhimento absoluto, o 63 Refuge traduz o alto padrão em um verdadeiro refúgio de desconexão urbana. Texturas naturais, amplos painéis amadeirados e uma iluminação indireta meticulosamente planejada criam continuidade espacial, conforto térmico e sofisticação silenciosa.',
+    image:
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85'
+  },
+  {
+    id: 'casa-da-reserva',
+    title: 'Casa da Reserva',
+    category: 'residencial',
+    categoryLabel: 'Residencial',
+    location: 'Reserva Ibirapitanga | SP',
+    subtitle: 'Arquitetura de refúgio e monumentalidade integrada',
+    scope: 'Projeto Arquitetônico & Execução Completa',
+    description:
+      'Projetada para ser um santuário particular, esta residência une proporções imponentes e integração absoluta com a natureza. O pé-direito duplo banhado por luz natural e as amplas esquadrias diluem as fronteiras entre interior e paisagem, equilibrando o frescor do mármore, o calor da madeira e a sobriedade dos tons escuros.',
+    image:
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85'
+  },
+  {
+    id: 'linde-odontologia',
+    title: 'Lindé Odontologia',
+    category: 'comercial',
+    categoryLabel: 'Comercial & Clínico',
+    location: 'Perdizes | São Paulo',
+    subtitle: 'Arquitetura de bem-estar e estética avançada',
+    scope: 'Projeto, Implantação & Obra Turnkey',
+    description:
+      'Desenvolvido para traduzir exclusividade em cada ponto de contato do paciente. Iluminação cênica indireta, texturas orgânicas, paleta acolhedora e pedra natural retroiluminada transformam o ambiente clínico em uma experiência sensorial de relaxamento imediato.',
+    image:
+      'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=85'
+  },
+  {
+    id: 'cluci-barto',
+    title: 'Cluci & Barto',
+    category: 'comercial',
+    categoryLabel: 'Comercial & Clínico',
+    location: 'Tatuapé | São Paulo',
+    subtitle: 'Design sensorial e identidade de alta performance',
+    scope: 'Implantação & Execução de Acabamento Fino',
+    description:
+      'A recepção foi concebida como um lounge de alto padrão, rompendo com a frieza tradicional dos espaços de saúde. A combinação de design biofílico, painéis amadeirados, marmoraria de destaque e linhas de LED arquitetônicas eleva imediatamente a percepção de valor da marca.',
+    image:
+      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=85'
+  },
+  {
+    id: 'julius-baer',
+    title: 'Julius Baer',
+    category: 'corporativo',
+    categoryLabel: 'Corporativo',
+    location: 'Faria Lima | São Paulo',
+    subtitle: 'Arquitetura corporativa e excelência em larga escala',
+    scope: 'Reforma Corporativa & Gerenciamento Técnico',
+    description:
+      'Localizado no coração financeiro de São Paulo, o projeto exigiu rigor técnico e executivo alinhado aos padrões de uma instituição global. Divisórias envidraçadas que maximizam a luz natural, conforto acústico e áreas de descompressão biofílica equilibram solidez institucional e bem-estar.',
+    image:
+      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85'
+  }
+];
+
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Header scroll effect
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+
+  // 2. Mobile Menu Toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // 3. Render Portfolio
+  const grid = document.getElementById('portfolioGrid');
+  const filterButtons = document.querySelectorAll('.filter-btn');
+
+  function renderProjects(filter = 'todos') {
+    const filtered =
+      filter === 'todos'
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === filter);
+
+    grid.innerHTML = filtered
+      .map(
+        (p) => `
+        <article class="project-card" data-id="${p.id}">
+          <div class="project-thumb">
+            <img src="${p.image}" alt="${p.title} - Gilles Arquitetura" loading="lazy" />
+            <span class="project-cat-tag">${p.categoryLabel}</span>
+          </div>
+          <div class="project-info">
+            <div class="project-location">${p.location}</div>
+            <h3 class="project-title">${p.title}</h3>
+            <p class="project-excerpt">${p.subtitle}</p>
+            <span class="project-link">Ver detalhes &rarr;</span>
+          </div>
+        </article>
+      `
+      )
+      .join('');
+
+    grid.querySelectorAll('.project-card').forEach((card) => {
+      card.addEventListener('click', () => openModal(card.dataset.id));
+    });
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProjects(btn.dataset.filter);
+    });
+  });
+
+  renderProjects('todos');
+
+  // 4. Project Modal
+  const modal = document.getElementById('projectModal');
+  const modalClose = document.getElementById('modalClose');
+  const modalImg = document.getElementById('modalImg');
+  const modalCategory = document.getElementById('modalCategory');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalLocation = document.getElementById('modalLocation');
+  const modalScope = document.getElementById('modalScope');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalWhatsapp = document.getElementById('modalWhatsapp');
+
+  function openModal(id) {
+    const p = PROJECTS.find((item) => item.id === id);
+    if (!p) return;
+
+    modalImg.src = p.image;
+    modalImg.alt = p.title;
+    modalCategory.textContent = p.categoryLabel;
+    modalTitle.textContent = p.title;
+    modalLocation.textContent = p.location;
+    modalScope.textContent = p.scope;
+    modalDesc.textContent = p.description;
+
+    const msg = encodeURIComponent(
+      `Olá, Gileade! Vi o projeto ${p.title} no site da Gilles Arquitetura e gostaria de conversar sobre um projeto.`
+    );
+    modalWhatsapp.href = `https://wa.me/5511972235440?text=${msg}`;
+
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // 5. Contact Form -> WhatsApp Direct Integration
+  const briefingForm = document.getElementById('briefingForm');
+  briefingForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nome = document.getElementById('nome').value.trim();
+    const tipo = document.getElementById('tipo').value;
+    const servico = document.getElementById('servico').value;
+    const metragem = document.getElementById('metragem').value.trim();
+    const mensagem = document.getElementById('mensagem').value.trim();
+
+    const text = [
+      `Olá, Gileade! Meu nome é *${nome}*.`,
+      `• *Segmento:* ${tipo}`,
+      `• *Escopo desejado:* ${servico}`,
+      metragem ? `• *Área / Local:* ${metragem}` : null,
+      mensagem ? `• *Detalhes:* ${mensagem}` : null
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    window.open(
+      `https://wa.me/5511972235440?text=${encodeURIComponent(text)}`,
+      '_blank'
+    );
+  });
+
+  // 6. Scroll Reveal Observer
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+});
+
+  </script>
+</body>
+</html>
